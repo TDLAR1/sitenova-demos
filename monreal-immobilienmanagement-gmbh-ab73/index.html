@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="de-AT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Website</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="fonts" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script>
+/* =====================================================================
+   BUSINESS CONFIG — filled in per business by build_demo.py.
+   ===================================================================== */
+const BIZ = {
+  name: "Muster Betrieb",
+  label: "Betrieb",
+  tagline: "Ihr Betrieb in Wien",
+  district: "Wien",
+  address: "Musterstraße 1, 1100 Wien",
+  phone: "+43 1 234 5678",
+  rating: 0,
+  reviewCount: 0,
+  mapsUrl: "https://maps.google.com/",
+  accentColor: "#2F5D62",
+  cta: "Jetzt anrufen",
+  services: [["Leistung", "Kurze Beschreibung."]],
+  images: [],
+  openingHours: [],
+  hasMenu: false,
+  placeId: "",
+  mapsKey: "",
+  theme: "modern",          // modern | bold | classic | fresh (see THEME STYLES below)
+  flip: false,              // true = hero image on the left
+  logo: "",                 // the business's own logo file (e.g. "logo.png"), "" = monogram
+  studio: "Site Nova",
+  studioPhone: "",
+  studioEmail: ""
+};
+Object.assign(BIZ, {
+  "name": "Monreal Immobilienmanagement GmbH",
+  "label": "Immobilienbüro",
+  "tagline": "Ihr Immobilienpartner in Wieden",
+  "district": "4. Bezirk (Wieden)",
+  "address": "Schwindgasse 6/1.Stock, 1040 Wien",
+  "phone": "+43 1 5339680",
+  "mapsUrl": "https://maps.google.com/?cid=5803091765196701669&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "accentColor": "#cf2e2e",
+  "theme": "modern",
+  "flip": false,
+  "logo": "",
+  "cta": "Beratungstermin vereinbaren",
+  "services": [
+    [
+      "Verkauf",
+      "Wir finden den richtigen Käufer zum richtigen Preis."
+    ],
+    [
+      "Vermietung",
+      "Geprüfte Mieter, sauberer Ablauf."
+    ],
+    [
+      "Bewertung",
+      "Was ist Ihre Wohnung wirklich wert?"
+    ],
+    [
+      "Beratung",
+      "Persönlich und ehrlich, von Anfang an."
+    ]
+  ],
+  "images": [
+    "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1200&q=75&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1200&q=75&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=75&auto=format&fit=crop"
+  ],
+  "openingHours": [
+    {
+      "day": "Montag",
+      "hours": "08:00–17:00"
+    },
+    {
+      "day": "Dienstag",
+      "hours": "08:00–17:00"
+    },
+    {
+      "day": "Mittwoch",
+      "hours": "08:00–17:00"
+    },
+    {
+      "day": "Donnerstag",
+      "hours": "08:00–17:00"
+    },
+    {
+      "day": "Freitag",
+      "hours": "08:00–13:00"
+    },
+    {
+      "day": "Samstag",
+      "hours": "Geschlossen"
+    },
+    {
+      "day": "Sonntag",
+      "hours": "Geschlossen"
+    }
+  ],
+  "hasMenu": false,
+  "placeId": "ChIJY2DkGXgHbUcR5T-L3za5iFA",
+  "mapsKey": "AIzaSyA_jf2Ye6S4CgD40L_9TjVpWxz_Q7o6yvs",
+  "email": "",
+  "studio": "Site Nova",
+  "studioPhone": "",
+  "studioEmail": "sitenova.studio@gmail.com",
+  "rating": 3.2,
+  "reviewCount": 20
+});
+</script>
+
+<style>
+:root{
+  --accent:#2F5D62; --accent-strong:#22464a; --accent-soft:#eef3f3; --on-accent:#fff;
+  --ink:#16191b; --ink-2:#4a5256; --line:#e5e8ea; --bg:#fff; --bg-2:#f6f7f8;
+  --serif:"Fraunces", Georgia, serif; --sans:"Inter", system-ui, sans-serif;
+  --r:16px; --shadow:0 1px 2px rgba(0,0,0,.04), 0 10px 30px rgba(0,0,0,.07);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);font-size:17px;line-height:1.6;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;}
+img{max-width:100%;display:block}
+a{color:var(--accent-strong)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.1;margin:0;letter-spacing:-.015em;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.section{padding:80px 0}
+.section.alt{background:var(--bg-2)}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-strong);font-weight:600;margin-bottom:12px;display:block}
+.h2{font-size:clamp(30px,4vw,44px);margin-bottom:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-weight:600;text-decoration:none;border:0;font:inherit;font-weight:600;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{background:var(--accent-strong);color:var(--on-accent);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--ink);background:transparent;color:var(--ink)}
+
+
+/* ---------- Header ---------- */
+header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);min-width:0}
+.brand svg{flex:none}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.brand span{font-family:var(--serif);font-size:21px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav nav{display:none;gap:26px}
+.nav nav a{color:var(--ink-2);text-decoration:none;font-size:15px;font-weight:500}
+.nav nav a:hover{color:var(--ink)}
+.nav .btn{padding:10px 18px;font-size:15px}
+@media (min-width:900px){.nav nav{display:flex}}
+
+/* ---------- Hero ---------- */
+.hero{padding:56px 0 64px}
+.hero-grid{display:grid;gap:36px;align-items:center}
+@media (min-width:900px){.hero-grid{grid-template-columns:1.05fr 1fr;gap:56px}.hero{padding:80px 0 90px}}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--accent-soft);color:var(--accent-strong);font-size:14px;font-weight:500;margin-bottom:20px}
+.hero h1{font-size:clamp(40px,6.4vw,72px);margin-bottom:18px}
+.hero .tagline{font-size:clamp(19px,2.2vw,23px);color:var(--ink-2);margin-bottom:30px;max-width:30ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.rating{display:flex;align-items:center;gap:10px;color:var(--ink-2);font-size:15px}
+.stars{color:#f2b01e;letter-spacing:2px}
+.hero-img{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/3.4;background:var(--accent-soft);box-shadow:var(--shadow)}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+
+/* ---------- Services ---------- */
+.cards{display:grid;gap:16px}
+@media (min-width:700px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1000px){.cards{grid-template-columns:repeat(4,1fr)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px 24px;transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+.card .num{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-strong);font-weight:600;margin-bottom:18px}
+.card h3{font-size:22px;margin-bottom:8px}
+.card p{color:var(--ink-2);font-size:16px}
+
+/* ---------- Why ---------- */
+.why{display:grid;gap:28px}
+@media (min-width:900px){.why{grid-template-columns:repeat(3,1fr);gap:40px}}
+.why h3{font-size:22px;margin-bottom:8px}
+.why p{color:var(--ink-2)}
+.why .line{width:44px;height:3px;border-radius:3px;background:var(--accent);margin-bottom:18px}
+
+/* ---------- Menu teaser ---------- */
+.menu-teaser{display:grid;gap:22px;align-items:center;background:var(--accent);color:var(--on-accent);border-radius:24px;padding:40px 32px}
+.menu-teaser h2{font-size:clamp(28px,3.6vw,40px)}
+.menu-teaser p{opacity:.88;margin-top:10px;max-width:46ch}
+.menu-teaser .btn{background:#fff;color:var(--accent-strong)}
+@media (min-width:900px){.menu-teaser{grid-template-columns:1fr auto;padding:48px 56px}}
+
+/* ---------- Gallery ---------- */
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.gallery figure{position:relative;margin:0;border-radius:var(--r);overflow:hidden;background:var(--accent-soft);aspect-ratio:1}
+.gallery figure:first-child{grid-column:span 2;aspect-ratio:16/10}
+.gallery img{width:100%;height:100%;object-fit:cover}
+@media (min-width:900px){.gallery{grid-template-columns:repeat(3,1fr);gap:14px}.gallery figure:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}}
+.photo-credit{position:absolute;right:6px;bottom:6px;max-width:calc(100% - 12px);padding:2px 7px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.photo-credit a{color:#fff}
+.photos-source{font-size:13px;color:var(--ink-2);margin-top:10px}
+
+/* ---------- Contact ---------- */
+.contact{display:grid;gap:22px}
+@media (min-width:900px){.contact{grid-template-columns:1fr 1fr;gap:28px}}
+.box{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.box h3{font-size:24px;margin-bottom:16px}
+.hours{width:100%;border-collapse:collapse;font-size:16px}
+.hours td{padding:8px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;color:var(--ink-2)}
+.hours tr.today td{font-weight:600;color:var(--ink)}
+.contact-list{display:grid;gap:14px;margin-bottom:22px}
+.contact-list div{display:flex;gap:12px;align-items:flex-start}
+.contact-list b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-2);font-weight:600}
+
+/* ---------- THEME STYLES (one per business, chosen in build_demo.py) ---------- */
+[data-flip] .hero-img{order:-1}
+/* bold: dark hero, strong type, square shapes */
+[data-theme=bold]{--serif:"Archivo Black",Impact,sans-serif;--sans:"Archivo",system-ui,sans-serif;--r:6px}
+[data-theme=bold] h1,[data-theme=bold] h2,[data-theme=bold] h3{font-weight:400;letter-spacing:-.01em;text-transform:uppercase}
+[data-theme=bold] .card h3{font-size:19px}
+[data-theme=bold] .hero{background:#121416;color:#fff}
+[data-theme=bold] .hero .tagline,[data-theme=bold] .rating{color:#c9ced2}
+[data-theme=bold] .hero .btn.ghost{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
+[data-theme=bold] .pill{background:var(--accent);color:var(--on-accent)}
+[data-theme=bold] .btn{border-radius:6px;text-transform:uppercase;letter-spacing:.04em;font-size:15px}
+[data-theme=bold] .hero-img{border-radius:6px}
+[data-theme=bold] .card{border:0;border-left:5px solid var(--accent);border-radius:6px}
+[data-theme=bold] .gallery figure,[data-theme=bold] .box,[data-theme=bold] .menu-teaser{border-radius:6px}
+/* classic: serif, cream paper, calm lines */
+[data-theme=classic]{--serif:"Playfair Display",Georgia,serif;--sans:"Lato",system-ui,sans-serif;--bg:#fbf8f3;--bg-2:#f3ede3;--line:#e3dccf;--r:4px}
+[data-theme=classic] body{background:var(--bg)}
+[data-theme=classic] h1,[data-theme=classic] h2{font-weight:500;font-style:italic}
+[data-theme=classic] header{background:rgba(251,248,243,.94)}
+[data-theme=classic] .btn{border-radius:3px;text-transform:uppercase;letter-spacing:.12em;font-size:14px;padding:15px 24px}
+[data-theme=classic] .hero-grid{text-align:center}
+[data-theme=classic] .hero .tagline{margin-left:auto;margin-right:auto}
+[data-theme=classic] .hero-actions,[data-theme=classic] .rating{justify-content:center}
+@media (min-width:900px){[data-theme=classic] .hero-grid{grid-template-columns:1fr}[data-theme=classic] .hero-img{aspect-ratio:21/9}}
+[data-theme=classic] .hero-img,[data-theme=classic] .gallery figure,[data-theme=classic] .box,[data-theme=classic] .menu-teaser{border-radius:4px}
+[data-theme=classic] .card{background:transparent;border:0;border-top:2px solid var(--accent);border-radius:0;padding:22px 4px}
+[data-theme=classic] .card .num{background:none;width:auto;height:auto;font-family:var(--serif);font-style:italic;font-size:26px;justify-content:start}
+/* fresh: rounded, friendly, coloured hero */
+[data-theme=fresh]{--serif:"Poppins",system-ui,sans-serif;--sans:"Poppins",system-ui,sans-serif;--r:26px}
+[data-theme=fresh] h1,[data-theme=fresh] h2,[data-theme=fresh] h3{font-weight:700;letter-spacing:-.02em}
+[data-theme=fresh] body{font-size:16px}
+[data-theme=fresh] .hero{background:var(--accent-soft)}
+[data-theme=fresh] .hero-img{border-radius:40px 40px 40px 8px}
+[data-theme=fresh] .card{background:var(--accent-soft);border:0}
+[data-theme=fresh] .card .num{background:var(--accent);color:var(--on-accent);border-radius:50%}
+[data-theme=fresh] .section.alt{background:#fff}
+[data-theme=fresh] .menu-teaser,[data-theme=fresh] .box{border-radius:28px}
+
+footer{padding:40px 0 110px;border-top:1px solid var(--line);color:var(--ink-2);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.mobile-cta{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:45;display:flex;justify-content:center}
+.mobile-cta .btn{width:100%;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+@media (min-width:900px){.mobile-cta{display:none}footer{padding-bottom:40px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="brand" id="brand"></a>
+    <nav>
+      <a href="#leistungen">Leistungen</a>
+      <a href="#speisekarte" id="navMenu" hidden>Speisekarte</a>
+      <a href="#einblicke">Einblicke</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a class="btn" id="navCall"></a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill"><span data-k="label"></span> · <span data-k="district"></span></span>
+        <h1 data-k="name"></h1>
+        <p class="tagline" data-k="tagline"></p>
+        <div class="hero-actions">
+          <a class="btn" id="heroCall"></a>
+          <a class="btn ghost" id="heroMenu" href="speisekarte.html" hidden>Speisekarte ansehen</a>
+          <a class="btn ghost" id="heroRoute" target="_blank" rel="noopener">Route planen</a>
+        </div>
+        <div class="rating" id="rating" hidden></div>
+      </div>
+      <div class="hero-img" id="heroImg"></div>
+    </div>
+  </section>
+
+  <section class="section alt" id="leistungen">
+    <div class="wrap">
+      <span class="eyebrow">Unser Angebot</span>
+      <h2 class="h2">Was wir für Sie tun</h2>
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">Warum wir</span>
+      <h2 class="h2">Darauf können Sie sich verlassen</h2>
+      <div class="why">
+        <div><div class="line"></div><h3>Persönlich</h3><p>Bei uns sprechen Sie direkt mit den Menschen, die die Arbeit machen – ohne Umwege.</p></div>
+        <div><div class="line"></div><h3>Aus der Nachbarschaft</h3><p>Wir sind im <span data-k="district"></span> zu Hause und schnell bei Ihnen.</p></div>
+        <div><div class="line"></div><h3>Faire Preise</h3><p>Klare Angebote ohne versteckte Kosten. Fragen Sie einfach an.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="speisekarte" hidden>
+    <div class="wrap">
+      <div class="menu-teaser">
+        <div>
+          <h2>Unsere Speisekarte</h2>
+          <p>Alle Gerichte und Preise auf einen Blick – am Handy, am Tablet oder ausgedruckt.</p>
+        </div>
+        <a class="btn" href="speisekarte.html">Speisekarte öffnen</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="einblicke">
+    <div class="wrap">
+      <span class="eyebrow">Einblicke</span>
+      <h2 class="h2">So arbeiten wir</h2>
+      <div class="gallery" id="gallery"></div>
+    </div>
+  </section>
+
+  <section class="section alt" id="kontakt">
+    <div class="wrap">
+      <span class="eyebrow">Kontakt</span>
+      <h2 class="h2">Wir freuen uns auf Sie</h2>
+      <div class="contact">
+        <div class="box">
+          <h3>So erreichen Sie uns</h3>
+          <div class="contact-list" id="contactList"></div>
+          <a class="btn" id="boxCall"></a>
+        </div>
+        <div class="box" id="hoursBox">
+          <h3>Öffnungszeiten</h3>
+          <table class="hours" id="hours"></table>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> <span data-k="name"></span></span>
+    <span>Entwurf erstellt von <span data-k="studio"></span><span id="studioContact"></span></span>
+  </div>
+</footer>
+<div class="mobile-cta"><a class="btn" id="mobileCall"></a></div>
+
+<script>
+(() => {
+  const S = BIZ;
+  const $ = (s) => document.querySelector(s);
+  const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // Call if there is a phone number, otherwise write an email.
+  const tel = S.phone ? "tel:" + S.phone.replace(/[^\d+]/g, "") : (S.email ? "mailto:" + S.email : "#kontakt");
+
+  /* Accent colour */
+  const root = document.documentElement.style;
+  root.setProperty("--accent", S.accentColor);
+  const shade = (hex, f) => "#" + hex.replace("#", "").match(/../g).map((h) => Math.round(parseInt(h, 16) * f).toString(16).padStart(2, "0")).join("");
+  const tint = (hex, t) => "#" + hex.replace("#", "").match(/../g).map((h) => Math.round(parseInt(h, 16) + (255 - parseInt(h, 16)) * t).toString(16).padStart(2, "0")).join("");
+  root.setProperty("--accent-strong", shade(S.accentColor, .78));
+  root.setProperty("--accent-soft", tint(S.accentColor, .9));
+  // Light brand colours (yellow, light green ...) get dark text on buttons.
+  const rgb = S.accentColor.replace("#", "").match(/../g).map((h) => parseInt(h, 16) / 255).map((c) => c <= .03928 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4));
+  if (.2126 * rgb[0] + .7152 * rgb[1] + .0722 * rgb[2] > .4) { root.setProperty("--on-accent", "#16191b"); root.setProperty("--accent-strong", shade(S.accentColor, .55)); }
+  document.documentElement.dataset.theme = S.theme || "modern";
+  if (S.flip) document.documentElement.dataset.flip = "1";
+
+  /* Texts */
+  document.title = S.name + " – " + S.label + " in Wien";
+  document.querySelectorAll("[data-k]").forEach((el) => { el.textContent = S[el.dataset.k] ?? ""; });
+  $("#year").textContent = new Date().getFullYear();
+  if (S.studioPhone || S.studioEmail) $("#studioContact").textContent = " · " + [S.studioPhone, S.studioEmail].filter(Boolean).join(" · ");
+
+  /* Logo concept: monogram + name */
+  const initials = S.name.replace(/[^A-Za-zÄÖÜäöüß0-9 &]/g, " ").split(/\s+/).filter((w) => w && !/^(gmbh|og|kg|eu|e\.u\.|und|&|der|die|das)$/i.test(w)).map((w) => w[0]).slice(0, 2).join("").toUpperCase() || "•";
+  $("#brand").innerHTML = S.logo ? `<img src="${esc(S.logo)}" alt="Logo ${esc(S.name)}" style="height:44px;width:auto;max-width:180px;object-fit:contain"><span class="sr-only">${esc(S.name)}</span>` : `<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="${esc(S.accentColor)}"/><text x="20" y="26.5" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="${initials.length > 1 ? 17 : 20}" fill="#fff">${esc(initials)}</text></svg><span>${esc(S.name)}</span>`;
+
+
+  /* Calls to action */
+  ["#navCall", "#heroCall", "#boxCall", "#mobileCall"].forEach((id, i) => {
+    const a = $(id); a.href = tel; a.textContent = i === 0 ? (S.phone ? "Anrufen" : "Kontakt") : (S.phone ? S.cta : "Kontakt aufnehmen");
+  });
+  $("#heroRoute").href = S.mapsUrl;
+  if (S.hasMenu) { $("#heroMenu").hidden = false; $("#navMenu").hidden = false; $("#speisekarte").hidden = false; }
+
+  /* Rating */
+  if (S.rating >= 4 && S.reviewCount >= 5) {
+    const r = $("#rating"); r.hidden = false;
+    r.innerHTML = `<span class="stars">★★★★★</span><span><b>${Number(S.rating).toLocaleString("de-AT", { minimumFractionDigits: 1 })}</b> bei ${S.reviewCount} Google-Bewertungen</span>`;
+  }
+
+  /* Services */
+  $("#cards").innerHTML = S.services.map(([t, d], i) => `<div class="card"><div class="num">${String(i + 1).padStart(2, "0")}</div><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join("");
+
+  /* Images (sample photos; replaced by real Google Maps photos below if available) */
+  window.imgFallback = (img) => { const d = document.createElement("div"); d.style.cssText = "width:100%;height:100%;display:grid;place-items:center;color:var(--accent-strong);font-family:var(--serif);font-size:22px"; d.textContent = S.name; img.replaceWith(d); };
+  const imgTag = (src, i) => `<img src="${esc(src)}" alt="Eindruck: ${esc(S.label)}" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} onerror="imgFallback(this)">`;
+  if (S.images[0]) $("#heroImg").innerHTML = imgTag(S.images[0], 0);
+  $("#gallery").innerHTML = S.images.map((src, i) => `<figure>${imgTag(src, i)}</figure>`).join("");
+
+  /* Contact + hours */
+  $("#contactList").innerHTML = [
+    ["Adresse", `<a href="${esc(S.mapsUrl)}" target="_blank" rel="noopener">${esc(S.address)}</a>`],
+    S.phone ? ["Telefon", `<a href="${tel}">${esc(S.phone)}</a>`] : null,
+    S.email ? ["E-Mail", `<a href="mailto:${esc(S.email)}">${esc(S.email)}</a>`] : null,
+  ].filter(Boolean).map(([k, v]) => `<div><div><b>${k}</b>${v}</div></div>`).join("");
+  const today = new Intl.DateTimeFormat("de-AT", { weekday: "long", timeZone: "Europe/Vienna" }).format(new Date());
+  if (S.openingHours.length) {
+    $("#hours").innerHTML = S.openingHours.map((h) => `<tr class="${h.day === today ? "today" : ""}"><td>${esc(h.day)}</td><td>${esc(h.hours)}</td></tr>`).join("");
+  } else {
+    $("#hoursBox").innerHTML = "<h3>Termine</h3><p>Nach telefonischer Vereinbarung – wir melden uns rasch zurück.</p>";
+  }
+
+  /* Real photos from Google Maps (loaded live, credited). */
+  async function loadGooglePhotos() {
+    if (!S.placeId || !S.mapsKey) return;
+    await new Promise((resolve, reject) => {
+      window.__mapsReady = resolve;
+      const tag = document.createElement("script");
+      tag.src = "https://maps.googleapis.com/maps/api/js?key=" + encodeURIComponent(S.mapsKey) + "&v=weekly&loading=async&language=de&region=AT&callback=__mapsReady";
+      tag.async = true; tag.onerror = reject;
+      document.head.appendChild(tag);
+    });
+    const { Place } = await google.maps.importLibrary("places");
+    const place = new Place({ id: S.placeId });
+    await place.fetchFields({ fields: ["photos"] });
+    const photos = [...(place.photos || [])].slice(0, 6);
+    if (photos.length < 3) return;
+    const figure = (ph, i) => {
+      const a = (ph.authorAttributions || [])[0] || {};
+      const credit = a.displayName ? (a.uri ? `<a href="${esc(a.uri)}" target="_blank" rel="noopener">${esc(a.displayName)}</a>` : esc(a.displayName)) : "";
+      return `<img src="${esc(ph.getURI({ maxWidth: i === 0 ? 1400 : 900 }))}" alt="Foto von ${esc(S.name)}" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} onerror="imgFallback(this)">` + (credit ? `<span class="photo-credit">Foto: ${credit}</span>` : "");
+    };
+    $("#heroImg").innerHTML = figure(photos[0], 0);
+    $("#gallery").innerHTML = photos.map((ph, i) => `<figure>${figure(ph, i)}</figure>`).join("");
+    $("#gallery").insertAdjacentHTML("afterend", '<p class="photos-source">Fotos: Google Maps</p>');
+  }
+  loadGooglePhotos().catch(() => {});
+})();
+</script>
+</body>
+</html>
