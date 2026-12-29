@@ -7,7 +7,7 @@
 <title>Website</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link id="fonts" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<link id="fonts" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
 <script>
 /* =====================================================================
@@ -39,17 +39,17 @@ const BIZ = {
   studioEmail: ""
 };
 Object.assign(BIZ, {
-  "name": "Kleedorfer Andreas GmbH",
+  "name": "Samek Elektro",
   "label": "Elektriker",
   "tagline": "Ihr Elektriker in Landstraße",
   "district": "3. Bezirk (Landstraße)",
-  "address": "Erdbergstraße 107-109, 1030 Wien",
-  "phone": "+43 1 2700087",
-  "mapsUrl": "https://maps.google.com/?cid=65886911438526323&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-  "accentColor": "#ce1531",
-  "theme": "bold",
-  "flip": true,
-  "logo": "logo.svg",
+  "address": "Landstraßer Hauptstraße 68, 1030 Wien",
+  "phone": "+43 676 4075832",
+  "mapsUrl": "https://maps.google.com/?cid=6847884090584720213&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "accentColor": "#E67E22",
+  "theme": "modern",
+  "flip": false,
+  "logo": "",
   "cta": "Jetzt anrufen",
   "services": [
     [
@@ -76,23 +76,23 @@ Object.assign(BIZ, {
   "openingHours": [
     {
       "day": "Montag",
-      "hours": "07:00–16:00"
+      "hours": "10:00–18:00"
     },
     {
       "day": "Dienstag",
-      "hours": "07:00–16:00"
+      "hours": "10:00–18:00"
     },
     {
       "day": "Mittwoch",
-      "hours": "07:00–16:00"
+      "hours": "10:00–18:00"
     },
     {
       "day": "Donnerstag",
-      "hours": "07:00–16:00"
+      "hours": "10:00–18:00"
     },
     {
       "day": "Freitag",
-      "hours": "07:00–12:00"
+      "hours": "10:00–18:00"
     },
     {
       "day": "Samstag",
@@ -104,13 +104,14 @@ Object.assign(BIZ, {
     }
   ],
   "hasMenu": false,
-  "placeId": "ChIJvdYXyAYHbUcRcxek_8sT6gA",
+  "placeId": "ChIJvW4rZG4HbUcRVeNZekySCF8",
   "mapsKey": "AIzaSyA_jf2Ye6S4CgD40L_9TjVpWxz_Q7o6yvs",
+  "email": "",
   "studio": "Site Nova",
   "studioPhone": "",
   "studioEmail": "sitenova.studio@gmail.com",
-  "rating": 3.7,
-  "reviewCount": 3
+  "rating": 4.3,
+  "reviewCount": 10
 });
 </script>
 
@@ -363,7 +364,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   const S = BIZ;
   const $ = (s) => document.querySelector(s);
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const tel = "tel:" + (S.phone || "").replace(/[^\d+]/g, "");
+  // Call if there is a phone number, otherwise write an email.
+  const tel = S.phone ? "tel:" + S.phone.replace(/[^\d+]/g, "") : (S.email ? "mailto:" + S.email : "#kontakt");
 
   /* Accent colour */
   const root = document.documentElement.style;
@@ -391,7 +393,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 
   /* Calls to action */
   ["#navCall", "#heroCall", "#boxCall", "#mobileCall"].forEach((id, i) => {
-    const a = $(id); a.href = tel; a.textContent = i === 0 ? "Anrufen" : S.cta;
+    const a = $(id); a.href = tel; a.textContent = i === 0 ? (S.phone ? "Anrufen" : "Kontakt") : (S.phone ? S.cta : "Kontakt aufnehmen");
   });
   $("#heroRoute").href = S.mapsUrl;
   if (S.hasMenu) { $("#heroMenu").hidden = false; $("#navMenu").hidden = false; $("#speisekarte").hidden = false; }
@@ -415,6 +417,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   $("#contactList").innerHTML = [
     ["Adresse", `<a href="${esc(S.mapsUrl)}" target="_blank" rel="noopener">${esc(S.address)}</a>`],
     S.phone ? ["Telefon", `<a href="${tel}">${esc(S.phone)}</a>`] : null,
+    S.email ? ["E-Mail", `<a href="mailto:${esc(S.email)}">${esc(S.email)}</a>`] : null,
   ].filter(Boolean).map(([k, v]) => `<div><div><b>${k}</b>${v}</div></div>`).join("");
   const today = new Intl.DateTimeFormat("de-AT", { weekday: "long", timeZone: "Europe/Vienna" }).format(new Date());
   if (S.openingHours.length) {

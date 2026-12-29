@@ -7,7 +7,7 @@
 <title>Website</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link id="fonts" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link id="fonts" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Lato:wght@400;700&display=swap" rel="stylesheet">
 
 <script>
 /* =====================================================================
@@ -39,79 +39,80 @@ const BIZ = {
   studioEmail: ""
 };
 Object.assign(BIZ, {
-  "name": "Nefisto Kebab - Pizza - Schnitzel",
-  "label": "Imbiss",
-  "tagline": "Frisch zubereitet in Favoriten",
-  "district": "10. Bezirk (Favoriten)",
-  "address": "Quellenstraße 40, 1100 Wien",
-  "phone": "+43 681 20315025",
-  "mapsUrl": "https://maps.google.com/?cid=2730223182120273817&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-  "accentColor": "#E67E22",
-  "theme": "fresh",
-  "flip": false,
+  "name": "Georg Wiesbauer GmbH",
+  "label": "Immobilienbüro",
+  "tagline": "Ihr Immobilienpartner in Neubau",
+  "district": "7. Bezirk (Neubau)",
+  "address": "Burggasse 33, 1070 Wien",
+  "phone": "+43 1 5266776",
+  "mapsUrl": "https://maps.google.com/?cid=5350216731544284586&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "accentColor": "#0E6251",
+  "theme": "classic",
+  "flip": true,
   "logo": "",
-  "cta": "Jetzt anrufen & bestellen",
+  "cta": "Beratungstermin vereinbaren",
   "services": [
     [
-      "Döner & Kebab",
-      "Frisch vom Spieß, mit hausgemachten Saucen."
+      "Verkauf",
+      "Wir finden den richtigen Käufer zum richtigen Preis."
     ],
     [
-      "Pizza",
-      "Aus dem Ofen, mit frischen Zutaten belegt."
+      "Vermietung",
+      "Geprüfte Mieter, sauberer Ablauf."
     ],
     [
-      "Zum Mitnehmen",
-      "Schnell bestellt, heiß abgeholt."
+      "Bewertung",
+      "Was ist Ihre Wohnung wirklich wert?"
     ],
     [
-      "Lieferung",
-      "Bequem nach Hause oder ins Büro."
+      "Beratung",
+      "Persönlich und ehrlich, von Anfang an."
     ]
   ],
   "images": [
-    "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=1200&q=75&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1200&q=75&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1561651823-34feb02250e4?w=1200&q=75&auto=format&fit=crop"
+    "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1200&q=75&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1200&q=75&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=75&auto=format&fit=crop"
   ],
   "openingHours": [
     {
       "day": "Montag",
-      "hours": "09:00–23:00"
+      "hours": "09:00–12:00, 13:00–17:00"
     },
     {
       "day": "Dienstag",
-      "hours": "09:00–23:00"
+      "hours": "09:00–12:00, 13:00–17:00"
     },
     {
       "day": "Mittwoch",
-      "hours": "09:00–23:00"
+      "hours": "09:00–12:00, 13:00–17:00"
     },
     {
       "day": "Donnerstag",
-      "hours": "09:00–23:00"
+      "hours": "09:00–12:00, 13:00–17:00"
     },
     {
       "day": "Freitag",
-      "hours": "09:00–23:00"
+      "hours": "09:00–12:00, 13:00–17:00"
     },
     {
       "day": "Samstag",
-      "hours": "09:00–23:00"
+      "hours": "Geschlossen"
     },
     {
       "day": "Sonntag",
-      "hours": "09:00–23:00"
+      "hours": "Geschlossen"
     }
   ],
-  "hasMenu": true,
-  "placeId": "ChIJTQeYhcOpbUcRmcfQz4Sz4yU",
+  "hasMenu": false,
+  "placeId": "ChIJ4VWyapIHbUcRqm0MS8XJP0o",
   "mapsKey": "AIzaSyA_jf2Ye6S4CgD40L_9TjVpWxz_Q7o6yvs",
+  "email": "",
   "studio": "Site Nova",
   "studioPhone": "",
   "studioEmail": "sitenova.studio@gmail.com",
-  "rating": 4.8,
-  "reviewCount": 357
+  "rating": 4.5,
+  "reviewCount": 46
 });
 </script>
 
@@ -364,7 +365,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   const S = BIZ;
   const $ = (s) => document.querySelector(s);
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const tel = "tel:" + (S.phone || "").replace(/[^\d+]/g, "");
+  // Call if there is a phone number, otherwise write an email.
+  const tel = S.phone ? "tel:" + S.phone.replace(/[^\d+]/g, "") : (S.email ? "mailto:" + S.email : "#kontakt");
 
   /* Accent colour */
   const root = document.documentElement.style;
@@ -392,7 +394,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 
   /* Calls to action */
   ["#navCall", "#heroCall", "#boxCall", "#mobileCall"].forEach((id, i) => {
-    const a = $(id); a.href = tel; a.textContent = i === 0 ? "Anrufen" : S.cta;
+    const a = $(id); a.href = tel; a.textContent = i === 0 ? (S.phone ? "Anrufen" : "Kontakt") : (S.phone ? S.cta : "Kontakt aufnehmen");
   });
   $("#heroRoute").href = S.mapsUrl;
   if (S.hasMenu) { $("#heroMenu").hidden = false; $("#navMenu").hidden = false; $("#speisekarte").hidden = false; }
@@ -416,6 +418,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   $("#contactList").innerHTML = [
     ["Adresse", `<a href="${esc(S.mapsUrl)}" target="_blank" rel="noopener">${esc(S.address)}</a>`],
     S.phone ? ["Telefon", `<a href="${tel}">${esc(S.phone)}</a>`] : null,
+    S.email ? ["E-Mail", `<a href="mailto:${esc(S.email)}">${esc(S.email)}</a>`] : null,
   ].filter(Boolean).map(([k, v]) => `<div><div><b>${k}</b>${v}</div></div>`).join("");
   const today = new Intl.DateTimeFormat("de-AT", { weekday: "long", timeZone: "Europe/Vienna" }).format(new Date());
   if (S.openingHours.length) {

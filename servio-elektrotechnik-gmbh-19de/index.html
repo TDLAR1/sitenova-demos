@@ -39,17 +39,17 @@ const BIZ = {
   studioEmail: ""
 };
 Object.assign(BIZ, {
-  "name": "Otto Stöckl Elektroinstallationen",
+  "name": "SERVIO Elektrotechnik GmbH",
   "label": "Elektriker",
   "tagline": "Ihr Elektriker in Landstraße",
   "district": "3. Bezirk (Landstraße)",
-  "address": "Baumgasse 68, 1030 Wien",
-  "phone": "+43 1 8109045",
-  "mapsUrl": "https://maps.google.com/?cid=16378035689542590716&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-  "accentColor": "#1c69d4",
+  "address": "Franzosengraben 12/3OG, 1030 Wien",
+  "phone": "+43 1 7145681",
+  "mapsUrl": "https://maps.google.com/?cid=17449268961006449723&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "accentColor": "#F1C40F",
   "theme": "bold",
   "flip": true,
-  "logo": "logo.png",
+  "logo": "",
   "cta": "Jetzt anrufen",
   "services": [
     [
@@ -76,23 +76,23 @@ Object.assign(BIZ, {
   "openingHours": [
     {
       "day": "Montag",
-      "hours": "08:00–16:30"
+      "hours": "07:30–16:30"
     },
     {
       "day": "Dienstag",
-      "hours": "08:00–16:30"
+      "hours": "07:30–16:30"
     },
     {
       "day": "Mittwoch",
-      "hours": "08:00–16:30"
+      "hours": "07:30–16:30"
     },
     {
       "day": "Donnerstag",
-      "hours": "08:00–16:30"
+      "hours": "07:30–16:30"
     },
     {
       "day": "Freitag",
-      "hours": "08:00–12:00"
+      "hours": "07:30–13:30"
     },
     {
       "day": "Samstag",
@@ -104,13 +104,14 @@ Object.assign(BIZ, {
     }
   ],
   "hasMenu": false,
-  "placeId": "ChIJh5vR5WYHbUcR_CDbYa94SuM",
+  "placeId": "ChIJKQJ_g08HbUcRO_QJe6tBKPI",
   "mapsKey": "AIzaSyA_jf2Ye6S4CgD40L_9TjVpWxz_Q7o6yvs",
+  "email": "",
   "studio": "Site Nova",
   "studioPhone": "",
   "studioEmail": "sitenova.studio@gmail.com",
   "rating": 4.4,
-  "reviewCount": 40
+  "reviewCount": 7
 });
 </script>
 
@@ -363,7 +364,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   const S = BIZ;
   const $ = (s) => document.querySelector(s);
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const tel = "tel:" + (S.phone || "").replace(/[^\d+]/g, "");
+  // Call if there is a phone number, otherwise write an email.
+  const tel = S.phone ? "tel:" + S.phone.replace(/[^\d+]/g, "") : (S.email ? "mailto:" + S.email : "#kontakt");
 
   /* Accent colour */
   const root = document.documentElement.style;
@@ -391,7 +393,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 
   /* Calls to action */
   ["#navCall", "#heroCall", "#boxCall", "#mobileCall"].forEach((id, i) => {
-    const a = $(id); a.href = tel; a.textContent = i === 0 ? "Anrufen" : S.cta;
+    const a = $(id); a.href = tel; a.textContent = i === 0 ? (S.phone ? "Anrufen" : "Kontakt") : (S.phone ? S.cta : "Kontakt aufnehmen");
   });
   $("#heroRoute").href = S.mapsUrl;
   if (S.hasMenu) { $("#heroMenu").hidden = false; $("#navMenu").hidden = false; $("#speisekarte").hidden = false; }
@@ -415,6 +417,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   $("#contactList").innerHTML = [
     ["Adresse", `<a href="${esc(S.mapsUrl)}" target="_blank" rel="noopener">${esc(S.address)}</a>`],
     S.phone ? ["Telefon", `<a href="${tel}">${esc(S.phone)}</a>`] : null,
+    S.email ? ["E-Mail", `<a href="mailto:${esc(S.email)}">${esc(S.email)}</a>`] : null,
   ].filter(Boolean).map(([k, v]) => `<div><div><b>${k}</b>${v}</div></div>`).join("");
   const today = new Intl.DateTimeFormat("de-AT", { weekday: "long", timeZone: "Europe/Vienna" }).format(new Date());
   if (S.openingHours.length) {
